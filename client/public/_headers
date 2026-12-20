@@ -1,0 +1,15 @@
+# ไฟล์ static ที่มี hash ในชื่อ แคชได้ยาว
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# วิดีโอ/รูป ชื่อไฟล์คงที่ แคช 7 วัน
+/videos/*
+  Cache-Control: public, max-age=604800
+
+/Photo/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY

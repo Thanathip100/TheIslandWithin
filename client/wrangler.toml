@@ -1,0 +1,5 @@
+# Cloudflare Pages (deploy ด้วย `npm run deploy:cf` ในโฟลเดอร์ client)
+# ถ้าต่อ Git repo กับ Pages ให้ตั้งในแดชบอร์ด: root = client, build = npm run build, output = dist
+name = "island-within"
+compatibility_date = "2026-12-15"
+pages_build_output_dir = "dist"

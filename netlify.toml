@@ -1,0 +1,32 @@
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA fallback (แอปเป็น single page ใช้ state ภายใน)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# แคชไฟล์ static ที่มี hash ในชื่อ
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# วิดีโอมีชื่อไฟล์คงที่ แคช 7 วัน
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

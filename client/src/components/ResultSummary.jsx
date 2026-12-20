@@ -1,0 +1,175 @@
+import React from 'react';
+import { PortraitFrame, RadarChart } from './ResultVisuals';
+
+// ชื่อด้านทั้ง 4 คู่ ใช้เป็นหัวข้อในแผง "สัญญาณการเอาชีวิตรอด"
+const PAIR_LABELS = {
+  'I-E': 'พลังงาน',
+  'S-N': 'การรับรู้',
+  'T-F': 'การตัดสินใจ',
+  'J-P': 'รูปแบบการใช้ชีวิต'
+};
+
+function pairLabel(pair, index) {
+  return PAIR_LABELS[`${pair.dim1}-${pair.dim2}`] || `ด้านที่ ${index + 1}`;
+}
+
+/**
+ * รายงานผลลัพธ์ฉบับเต็ม ใช้ร่วมกันระหว่างหน้าผลลัพธ์ตอนจบเกม
+ * และหน้าต่างดูผลย้อนหลังในหน้าโปรไฟล์
+ *
+ * หมายเหตุ: ช่องข้อมูลเชิงบรรยาย (ชื่อประเภท, สรุปตัวตน, จุดแข็ง/จุดอ่อน,
+ * ความเข้ากันได้, best match, team role) เว้นว่างไว้จนกว่าจะมีเนื้อหาจริง
+ */
+export default function ResultSummary({
+  finalType,
+  pairs,
+  playerName,
+  meta,
+  crew = [],
+  actions,
+  titleId,
+  characterSrc
+}) {
+  const list = Array.isArray(pairs) ? pairs : [];
+  const crewList = Array.isArray(crew) ? crew : [];
+  // รูปตัวละครแยกตาม MBTI type — ไฟล์อยู่ใน public/Photo/<type>.png
+  const typePhotoSrc = finalType
+    ? `/Photo/${String(finalType).trim().toLowerCase()}.png`
+    : undefined;
+  const portraitSrc = characterSrc || typePhotoSrc;
+
+  return (
+    <article className="report">
+      <h2 id={titleId} className="report-banner">ผลการวิเคราะห์ตัวตนฉบับสมบูรณ์</h2>
+      <p className="report-subtitle">
+        บันทึกพฤติกรรมการเอาชีวิตรอดของ: <strong>{playerName || ''}</strong>
+      </p>
+      {meta && <p className="report-meta">{meta}</p>}
+
+      <div className="report-top">
+        <PortraitFrame
+          src={portraitSrc}
+          alt={`ตัวละครคาปิบาร่าประจำประเภท ${finalType || ''}`.trim()}
+        />
+
+        <div className="report-identity">
+          <div className="report-type-row">
+            <div className="report-type-badge">
+              <span className="report-type-code">{finalType}</span>
+              <span className="report-type-tag">MBTI TYPE</span>
+            </div>
+
+            <div className="report-type-copy">
+              {/* TODO: ชื่อประเภทบุคลิกภาษาไทย */}
+              <p className="report-type-name" />
+              {/* TODO: ชื่อประเภทภาษาอังกฤษ */}
+              <p className="report-type-en" />
+              {/* TODO: คีย์เวิร์ดลักษณะเด่น */}
+              <p className="report-type-traits" />
+            </div>
+          </div>
+
+          <section className="report-panel report-summary">
+            <h3 className="report-panel-title">บันทึกสรุปตัวตน</h3>
+            {/* TODO: ย่อหน้าสรุปบุคลิกภาพ */}
+            <p className="report-summary-text" />
+          </section>
+
+          <div className="report-traits">
+            <section className="report-panel report-strengths">
+              <h3 className="report-panel-title">จุดแข็ง</h3>
+              {/* TODO: รายการจุดแข็ง */}
+              <ul className="report-bullets" />
+            </section>
+
+            <section className="report-panel report-weaknesses">
+              <h3 className="report-panel-title">จุดอ่อน</h3>
+              {/* TODO: รายการจุดอ่อน */}
+              <ul className="report-bullets" />
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div className="report-middle">
+        <section className="report-panel report-radar">
+          <h3 className="report-panel-title">สัดส่วนของแต่ละด้าน (0-100%)</h3>
+          <RadarChart pairs={list} finalType={finalType} />
+        </section>
+
+        <section className="report-panel report-signals">
+          <h3 className="report-panel-title">สัญญาณการเอาชีวิตรอด</h3>
+
+          <div className="report-signal-list">
+            {list.map((pair, index) => {
+              const firstDominant = pair.dominant === pair.dim1;
+              return (
+                <div className="report-signal" key={`${pair.dim1}-${pair.dim2}-${index}`}>
+                  <div className="report-signal-head">
+                    <span className="report-signal-label">{pairLabel(pair, index)}</span>
+                    <span className="report-signal-values">
+                      <span className={firstDominant ? 'is-dim1' : 'is-muted'}>
+                        {pair.dim1} {pair.pct1}%
+                      </span>
+                      <span className={firstDominant ? 'is-muted' : 'is-dim2'}>
+                        {pair.dim2} {pair.pct2}%
+                      </span>
+                    </span>
+                  </div>
+
+                  <div
+                    className="report-signal-track"
+                    role="img"
+                    aria-label={`${pairLabel(pair, index)}: ${pair.dim1} ${pair.pct1}% และ ${pair.dim2} ${pair.pct2}%`}
+                  >
+                    <span className="report-signal-fill-1" style={{ width: `${pair.pct1}%` }} />
+                    <span className="report-signal-fill-2" style={{ width: `${pair.pct2}%` }} />
+                  </div>
+
+                  {/* TODO: คำอธิบายสั้นใต้แถบ */}
+                  <p className="report-signal-note" />
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+
+      <div className="report-bottom">
+        <section className="report-panel report-compat">
+          <h3 className="report-panel-title">ความเข้ากันได้ดีเป็นพิเศษ</h3>
+          {/* TODO: คำอธิบายคู่ที่เข้ากันได้ดี */}
+          <p className="report-compat-text" />
+        </section>
+
+        <section className="report-panel report-mini">
+          <h3 className="report-mini-title">BEST TEAM MATCH</h3>
+          {/* TODO: ประเภทที่เข้ากันได้ดีที่สุด */}
+          <p className="report-mini-text" />
+        </section>
+
+        <section className="report-panel report-mini">
+          <h3 className="report-mini-title">TEAM ROLE</h3>
+          {/* TODO: บทบาทในทีม */}
+          <p className="report-mini-text" />
+        </section>
+      </div>
+
+      {crewList.length > 0 && (
+        <section className="report-panel report-crew">
+          <h3 className="report-panel-title">ผลการสำรวจของลูกเรือร่วมทริป</h3>
+          <ul className="report-crew-list">
+            {crewList.map((member, index) => (
+              <li className="report-crew-row" key={`${member.playerName}-${index}`}>
+                <span>{member.playerName}</span>
+                <strong>{member.result}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {actions && <div className="report-actions">{actions}</div>}
+    </article>
+  );
+}

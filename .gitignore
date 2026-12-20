@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# environment / secrets (ห้าม commit)
+.env
+.env.local
+.env.*.local
+.deploy.env
+.dev.vars
+
+# deploy tooling
+.netlify/
+.wrangler/
+
+# local data
+server/data/db.json
+
+# agent / editor tooling
+.agents/
+skills-lock.json
+.vscode/
+.idea/
+
+# logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
