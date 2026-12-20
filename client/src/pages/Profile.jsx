@@ -120,7 +120,7 @@ export default function Profile({ user, onBack, onLogout }) {
         className="cartoon-video"
         loop
         playsInline
-        src="/videos/home_bg.mp4"
+        src="/videos/homeupdate.mp4"
         style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.4, zIndex: 0 }}
       />
       <div style={{ position: 'fixed', inset: 0, background: 'linear-gradient(180deg, rgba(195,244,255,0.4), rgba(255,242,189,0.72))', zIndex: 1 }} />

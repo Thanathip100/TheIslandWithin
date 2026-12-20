@@ -65,8 +65,8 @@ export default function Home({
         <section className="home-section">
           {/* วิดีโอฉากแรกเล่นไป-กลับวนไปเรื่อย ๆ พร้อมเสียง (หยุดเมื่อเปลี่ยนไปฉากที่ 2) */}
           <PingPongVideo
-            forwardSrc="/videos/home_bg.mp4"
-            reverseSrc="/videos/home_bg_rev.mp4"
+            forwardSrc="/videos/homeupdate.mp4"
+            reverseSrc="/videos/homeupdate_rev.mp4"
             active={homeStep === 0}
             className="hero-video cartoon-video"
           />
