@@ -1,5 +1,6 @@
 import React from 'react';
 import { PortraitFrame, RadarChart } from './ResultVisuals';
+import { getMbtiTypeInfo } from '../data/mbtiTypes';
 
 // ชื่อด้านทั้ง 4 คู่ ใช้เป็นหัวข้อในแผง "สัญญาณการเอาชีวิตรอด"
 const PAIR_LABELS = {
@@ -17,8 +18,9 @@ function pairLabel(pair, index) {
  * รายงานผลลัพธ์ฉบับเต็ม ใช้ร่วมกันระหว่างหน้าผลลัพธ์ตอนจบเกม
  * และหน้าต่างดูผลย้อนหลังในหน้าโปรไฟล์
  *
- * หมายเหตุ: ช่องข้อมูลเชิงบรรยาย (ชื่อประเภท, สรุปตัวตน, จุดแข็ง/จุดอ่อน,
- * ความเข้ากันได้, best match, team role) เว้นว่างไว้จนกว่าจะมีเนื้อหาจริง
+ * ข้อมูลเชิงบรรยาย (ชื่อประเภท, สรุปตัวตน, ตัวละครคาปิบาร่า, จุดแข็ง/จุดอ่อน,
+ * ความเข้ากันได้, best match, team role) ดึงมาจากตาราง MBTI ทั้ง 16 ประเภท
+ * ใน src/data/mbtiTypes.js
  */
 export default function ResultSummary({
   finalType,
@@ -32,6 +34,7 @@ export default function ResultSummary({
 }) {
   const list = Array.isArray(pairs) ? pairs : [];
   const crewList = Array.isArray(crew) ? crew : [];
+  const typeInfo = getMbtiTypeInfo(finalType);
   // รูปตัวละครแยกตาม MBTI type — ไฟล์อยู่ใน public/Photo/<type>.png
   const typePhotoSrc = finalType
     ? `/Photo/${String(finalType).trim().toLowerCase()}.png`
@@ -60,32 +63,63 @@ export default function ResultSummary({
             </div>
 
             <div className="report-type-copy">
-              {/* TODO: ชื่อประเภทบุคลิกภาษาไทย */}
-              <p className="report-type-name" />
-              {/* TODO: ชื่อประเภทภาษาอังกฤษ */}
-              <p className="report-type-en" />
-              {/* TODO: คีย์เวิร์ดลักษณะเด่น */}
-              <p className="report-type-traits" />
+              {typeInfo ? (
+                <>
+                  <p className="report-type-name">
+                    {typeInfo.enName} — {typeInfo.thName}
+                  </p>
+                  <p className="report-type-en">
+                    ชื่อประเภทอ้างอิงจาก 16Personalities: {typeInfo.reference}
+                  </p>
+                  <p className="report-type-alias">
+                    ฉายาบนเกาะ · {typeInfo.alias}
+                  </p>
+                  <p className="report-type-traits">
+                    {typeInfo.keywords.map((keyword) => (
+                      <span className="report-keyword" key={keyword}>
+                        {keyword}
+                      </span>
+                    ))}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="report-type-name" />
+                  <p className="report-type-en" />
+                  <p className="report-type-traits" />
+                </>
+              )}
             </div>
           </div>
 
           <section className="report-panel report-summary">
             <h3 className="report-panel-title">บันทึกสรุปตัวตน</h3>
-            {/* TODO: ย่อหน้าสรุปบุคลิกภาพ */}
-            <p className="report-summary-text" />
+            <p className="report-summary-text">{typeInfo?.summary || ''}</p>
+            {typeInfo && (
+              <p className="report-character">
+                <span className="report-character-label">ตัวละคร</span>
+                {typeInfo.character}
+              </p>
+            )}
           </section>
 
           <div className="report-traits">
             <section className="report-panel report-strengths">
               <h3 className="report-panel-title">จุดแข็ง</h3>
-              {/* TODO: รายการจุดแข็ง */}
-              <ul className="report-bullets" />
+              <ul className="report-bullets">
+                {(typeInfo?.strengths || []).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </section>
 
             <section className="report-panel report-weaknesses">
               <h3 className="report-panel-title">จุดอ่อน</h3>
-              {/* TODO: รายการจุดอ่อน */}
-              <ul className="report-bullets" />
+              <ul className="report-bullets">
+                {(typeInfo?.weaknesses || []).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </section>
           </div>
         </div>
@@ -137,21 +171,32 @@ export default function ResultSummary({
 
       <div className="report-bottom">
         <section className="report-panel report-compat">
-          <h3 className="report-panel-title">ความเข้ากันได้ดีเป็นพิเศษ</h3>
-          {/* TODO: คำอธิบายคู่ที่เข้ากันได้ดี */}
-          <p className="report-compat-text" />
+          <h3 className="report-panel-title">ความเข้ากันได้บนเกาะ</h3>
+          <p className="report-compat-text">
+            {typeInfo ? (
+              <>
+                <strong>
+                  {typeInfo.compatible.type} • {typeInfo.compatible.name}
+                </strong>
+                {' — '}
+                {typeInfo.compatible.description}
+              </>
+            ) : null}
+          </p>
         </section>
 
         <section className="report-panel report-mini">
           <h3 className="report-mini-title">BEST TEAM MATCH</h3>
-          {/* TODO: ประเภทที่เข้ากันได้ดีที่สุด */}
-          <p className="report-mini-text" />
+          <p className="report-mini-text">
+            {typeInfo
+              ? `${typeInfo.compatible.type} — ${typeInfo.compatible.name}`
+              : ''}
+          </p>
         </section>
 
         <section className="report-panel report-mini">
           <h3 className="report-mini-title">TEAM ROLE</h3>
-          {/* TODO: บทบาทในทีม */}
-          <p className="report-mini-text" />
+          <p className="report-mini-text">{typeInfo?.teamRole || ''}</p>
         </section>
       </div>
 
