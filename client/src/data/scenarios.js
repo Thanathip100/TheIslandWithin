@@ -186,7 +186,7 @@ export const islandScenarios = [
   },
   {
     id: 19,
-    title: 'สถานการณ์ที่ 19: แผนที่เสี่ยงอันตราย',
+    title: 'สถานการณ์ที่ 19: แผน ที่เสี่ยงอันตราย',
     description: 'ต้องบอกเพื่อนว่าแผนของเขาอาจเป็นอันตราย',
     videoUrl: '/videos/19.mp4',
     choices: [
