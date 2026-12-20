@@ -303,7 +303,7 @@ npm.cmd run deploy:cf
 สนใจพูดคุยเรื่องโอกาสฝึกงานด้าน Software Development / Full-stack / Frontend ติดต่อได้ที่
 
 [![GitHub](https://img.shields.io/badge/GitHub-Thanathip100-241F1C?style=flat-square&logo=github&logoColor=white)](https://github.com/Thanathip100)
-[![Email](https://img.shields.io/badge/Email-todann14%40gmail.com-E4572E?style=flat-square&logo=gmail&logoColor=white)](mailto:todann14@gmail.com)
+[![Email](https://img.shields.io/badge/Email-rthanathip14%40gmail.com-E4572E?style=flat-square&logo=gmail&logoColor=white)](mailto:rthanathip14@gmail.com)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-island--within.pages.dev-1B998B?style=flat-square&logo=googlechrome&logoColor=white)](https://island-within.pages.dev)
 
 ---
