@@ -2881,3 +2881,213 @@ button {
     width: 88px;
   }
 }
+
+/* ============================================================
+   การ์ดแชร์ผลลัพธ์ (Share Card Dialog)
+   ============================================================ */
+.share-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+  z-index: 10070;
+}
+
+.share-dialog::backdrop {
+  background: rgba(36, 31, 28, 0.62);
+  backdrop-filter: blur(3px) saturate(0.9);
+}
+
+.share-dialog-card {
+  position: relative;
+  width: 100%;
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  padding: 16px 16px 14px;
+  background: var(--paper);
+  border: var(--outline);
+  border-radius: 26px 20px 24px 22px / 22px 26px 20px 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-2) transparent;
+  text-align: left;
+}
+
+.share-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.share-dialog-kicker {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 3px 10px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.share-dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--coral-deep);
+}
+
+.share-dialog-close {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--paper-2);
+  border: var(--outline-thin);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  transition: translate 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.share-dialog-close:hover {
+  background: #ffe1e6;
+  translate: -1px -1px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.share-dialog-close:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.share-dialog-close:focus-visible {
+  outline: 3px dashed var(--purple);
+  outline-offset: 3px;
+}
+
+.share-card-preview {
+  position: relative;
+  width: 100%;
+  max-width: 348px;
+  margin: 0 auto;
+  min-height: 180px;
+  background: #f3e6cf;
+  border: var(--outline-thin);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+}
+
+.share-card-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 1560;
+}
+
+.share-card-canvas[width] {
+  /* canvas ถูกกำหนด width/height attribute ไว้ 1080×1560 — CSS ด้านบนคุมขนาดที่แสดง */
+  max-width: 100%;
+}
+
+.share-card-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(251, 241, 220, 0.9);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.share-card-status.is-error {
+  background: rgba(255, 241, 220, 0.95);
+  color: var(--coral-deep);
+}
+
+.share-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.share-dialog-actions .btn {
+  flex: 1 1 160px;
+  justify-content: center;
+  padding: 12px 16px;
+  font-size: 15px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.share-dialog-actions .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  translate: none;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.share-dialog-hint {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .share-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .share-dialog-card {
+    max-height: calc(100dvh - 20px);
+    padding: 13px 12px 12px;
+    border-radius: 22px 17px 20px 18px / 18px 22px 17px 20px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .share-dialog-title {
+    font-size: 20px;
+  }
+
+  .share-dialog-actions .btn {
+    flex-basis: 140px;
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .share-dialog-hint {
+    font-size: 11.5px;
+  }
+}

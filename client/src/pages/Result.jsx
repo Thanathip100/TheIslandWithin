@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import ResultSummary from '../components/ResultSummary';
+import ShareCardDialog from '../components/ShareCardDialog';
 
 function RetryIcon() {
   return (
@@ -36,66 +37,55 @@ export default function Result({
   handleRestart,
   onOpenProfile
 }) {
-  const [copied, setCopied] = useState(false);
-  const resetTimerRef = useRef(null);
-
-  useEffect(() => () => clearTimeout(resetTimerRef.current), []);
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   if (!detailedStats) return null;
 
-  const handleShare = async () => {
-    const shareData = {
-      title: 'THE ISLAND WITHIN',
-      text: `ผลการวิเคราะห์ตัวตนของฉันคือ ${detailedStats.finalType}`,
-      url: window.location.href
-    };
-
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-        return;
-      }
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
-        setCopied(true);
-        clearTimeout(resetTimerRef.current);
-        resetTimerRef.current = setTimeout(() => setCopied(false), 2000);
-      }
-    } catch {
-      // ผู้ใช้ยกเลิกการแชร์หรือเบราว์เซอร์ไม่อนุญาต — ไม่ต้องทำอะไรเพิ่ม
-    }
-  };
-
   return (
-    <div className="screen-scroll sky-bg">
-      <div className="result-page">
-        <ResultSummary
-          finalType={detailedStats.finalType}
-          pairs={detailedStats.pairs}
-          playerName={playerName}
-          crew={roomResults}
-          actions={
-            <>
-              <button type="button" onClick={handleRestart} className="report-action report-action-primary">
-                <RetryIcon />
-                ออกผจญภัยใหม่อีกครั้ง (Retry Adventure)
-              </button>
-
-              {onOpenProfile && (
-                <button type="button" onClick={onOpenProfile} className="report-action">
-                  <HistoryIcon />
-                  ดูประวัติการทำแบบทดสอบ (History)
+    <>
+      <div className="screen-scroll sky-bg">
+        <div className="result-page">
+          <ResultSummary
+            finalType={detailedStats.finalType}
+            pairs={detailedStats.pairs}
+            playerName={playerName}
+            crew={roomResults}
+            actions={
+              <>
+                <button type="button" onClick={handleRestart} className="report-action report-action-primary">
+                  <RetryIcon />
+                  ออกผจญภัยใหม่อีกครั้ง (Retry Adventure)
                 </button>
-              )}
 
-              <button type="button" onClick={handleShare} className="report-action">
-                <ShareIcon />
-                {copied ? 'คัดลอกลิงก์แล้ว ✓' : 'แชร์ผลลัพธ์ (Share)'}
-              </button>
-            </>
-          }
-        />
+                {onOpenProfile && (
+                  <button type="button" onClick={onOpenProfile} className="report-action">
+                    <HistoryIcon />
+                    ดูประวัติการทำแบบทดสอบ (History)
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setIsShareOpen(true)}
+                  className="report-action"
+                  aria-haspopup="dialog"
+                >
+                  <ShareIcon />
+                  แชร์ผลลัพธ์ (Share)
+                </button>
+              </>
+            }
+          />
+        </div>
       </div>
-    </div>
+
+      <ShareCardDialog
+        open={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+        finalType={detailedStats.finalType}
+        pairs={detailedStats.pairs}
+        playerName={playerName}
+      />
+    </>
   );
 }
