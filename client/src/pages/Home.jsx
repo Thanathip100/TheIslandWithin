@@ -1,5 +1,5 @@
-import React from 'react';
-import PingPongVideo from '../components/PingPongVideo';
+import React, { useEffect, useRef } from 'react';
+import { playWithSound, releaseSoundUnlock } from '../utils/videoSound';
 
 export default function Home({
   homeStep,
@@ -19,6 +19,29 @@ export default function Home({
   notice,
   onDismissNotice
 }) {
+  const heroVideoRef = useRef(null);
+  const entryVideoRef = useRef(null);
+
+  // เล่นวิดีโอพื้นหลังเฉพาะฉากที่กำลังแสดงอยู่ พร้อมเสียง (ไม่ให้สองฉากเล่นเสียงซ้อนกัน)
+  // วิดีโอทั้งสองเป็นไฟล์ loop ไปข้างหน้าแบบไม่มีรอยต่อ (ตัดต่อหัว-ท้ายด้วย crossfade มาแล้ว)
+  useEffect(() => {
+    const hero = heroVideoRef.current;
+    const entry = entryVideoRef.current;
+    const active = homeStep === 0 ? hero : entry;
+    const inactive = homeStep === 0 ? entry : hero;
+
+    if (inactive) {
+      releaseSoundUnlock(inactive);
+      inactive.pause();
+    }
+    playWithSound(active);
+
+    return () => {
+      releaseSoundUnlock(hero);
+      releaseSoundUnlock(entry);
+    };
+  }, [homeStep]);
+
   return (
     <div className="screen sky-bg">
 
@@ -63,12 +86,14 @@ export default function Home({
 
         {/* SECTION 1: หน้าแรก */}
         <section className="home-section">
-          {/* วิดีโอฉากแรกเล่นไป-กลับวนไปเรื่อย ๆ พร้อมเสียง (หยุดเมื่อเปลี่ยนไปฉากที่ 2) */}
-          <PingPongVideo
-            forwardSrc="/videos/homeupdate.mp4"
-            reverseSrc="/videos/homeupdate_rev.mp4"
-            active={homeStep === 0}
+          {/* วิดีโอฉากแรก: เล่นวนซ้ำไปข้างหน้าอย่างเดียวแบบไม่มีรอยต่อ พร้อมเสียง (หยุดเมื่อเปลี่ยนไปฉากที่ 2) */}
+          <video
+            ref={heroVideoRef}
             className="hero-video cartoon-video"
+            src="/videos/homeupdate.mp4"
+            loop
+            playsInline
+            preload="auto"
           />
           <div className="hero-fade-bottom" />
           <div className="hero-fade-side" aria-hidden="true" />
@@ -98,11 +123,13 @@ export default function Home({
 
         {/* SECTION 2: หน้าสร้างห้อง / ใส่ชื่อ */}
         <section className="home-section">
-          <PingPongVideo
-            forwardSrc="/videos/home_bg2.mp4"
-            reverseSrc="/videos/home_bg2_rev.mp4"
-            active={homeStep === 1}
+          <video
+            ref={entryVideoRef}
             className="hero-video cartoon-video"
+            src="/videos/home_bg2.mp4"
+            loop
+            playsInline
+            preload="auto"
             style={{ filter: 'saturate(1.02) contrast(1.06) brightness(1.02) sepia(0.08)' }}
           />
           <div className="hero-fade-top" />

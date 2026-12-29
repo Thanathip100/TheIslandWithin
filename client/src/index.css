@@ -515,16 +515,6 @@ button {
   z-index: 0;
 }
 
-/* วิดีโอแบบเล่นไป-กลับ: แสดงเฉพาะคลิปที่กำลังเล่นอยู่ (คลิปที่ซ่อนยังโหลดรอไว้ได้) */
-.pingpong-video {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.pingpong-video.is-live {
-  opacity: 1;
-}
-
 .hero-fade-bottom {
   position: absolute;
   left: 0;

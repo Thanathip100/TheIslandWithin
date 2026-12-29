@@ -33,7 +33,7 @@ VITE_API_URL=https://your-backend-url
 
 - `src/App.jsx` — state machine ของเกม (HOME → LOBBY → INTRO → PLAYING → FINISHED), ตัวจับเวลา 10 วินาที, การเชื่อมต่อ Socket.IO และการบันทึกผล
 - `src/pages/` — `Auth`, `Home`, `Lobby`, `Intro`, `GameRoom`, `Result`, `Profile`
-- `src/components/` — `HoverVideo`, `PingPongVideo`, `SoundControl`, `TypewriterText`, `ResultSummary`, `ResultVisuals`
+- `src/components/` — `HoverVideo`, `ShareCardDialog`, `SoundControl`, `TypewriterText`, `ResultSummary`, `ResultVisuals`
 - `src/data/scenarios.js` — เนื้อหา 28 เหตุการณ์และตัวเลือก
 - `src/data/resultVideos.js` — จับคู่คำตอบกับวิดีโอผลลัพธ์
 - `src/utils/videoSound.js` — ระบบเสียงกลาง (ปิด/เปิดเสียง, ความดัง, ปลดล็อกเสียงอัตโนมัติ)
