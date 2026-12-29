@@ -866,41 +866,47 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
   box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .scenario-end-card {
-  width: min(600px, 100%);
-  padding: 36px 32px 32px;
+  width: min(820px, 100%);
+  margin: auto;
+  padding: 46px 48px 42px;
   text-align: center;
   box-sizing: border-box;
 }
 
 .scenario-end-pill {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  padding: 8px 22px;
+  font-size: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .scenario-end-title {
   font-family: var(--font-display);
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.35;
+  font-size: clamp(26px, 3.6vw, 42px);
+  line-height: 1.3;
   color: var(--coral-deep);
-  margin: 0 0 10px;
+  margin: 0 0 14px;
 }
 
 /* ข้อความอธิบายโจทย์เหตุการณ์ (เหมือนในหน้าคำถาม) */
 .scenario-end-story {
-  margin: 0 0 14px;
-  font-size: 15px;
+  margin: 0 0 18px;
+  font-size: clamp(16px, 1.9vw, 21px);
   font-weight: 600;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--ink);
 }
 
 .scenario-end-desc {
-  margin: 0 0 24px;
-  font-size: 15px;
+  margin: 0 0 30px;
+  font-size: clamp(15px, 1.75vw, 19px);
   font-weight: 700;
   line-height: 1.6;
   color: var(--coral-deep);
@@ -910,12 +916,13 @@ button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 18px;
 }
 
 .scenario-end-actions .btn {
-  font-size: 16px;
-  padding: 14px 28px;
+  font-size: clamp(17px, 1.7vw, 20px);
+  padding: 16px 38px;
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 /* ข้อความสถานการณ์บนวิดีโอคำถาม (พิมพ์ทีละตัว) */
@@ -2504,12 +2511,43 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .scenario-end-overlay {
+    padding: 14px;
+  }
+
   .scenario-end-card {
-    padding: 28px 18px 24px;
+    padding: 30px 20px 26px;
+  }
+
+  .scenario-end-pill {
+    margin-bottom: 16px;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+
+  .scenario-end-title {
+    font-size: clamp(23px, 6.4vw, 30px);
+    margin-bottom: 10px;
+  }
+
+  .scenario-end-story {
+    margin-bottom: 14px;
+    font-size: 15.5px;
+  }
+
+  .scenario-end-desc {
+    margin-bottom: 22px;
+    font-size: 15px;
+  }
+
+  .scenario-end-actions {
+    gap: 12px;
   }
 
   .scenario-end-actions .btn {
     flex: 1 1 auto;
+    font-size: 17px;
+    padding: 14px 22px;
   }
 
   .video-question {
