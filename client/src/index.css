@@ -3070,7 +3070,7 @@ button {
 }
 
 .share-card-canvas[width] {
-  /* canvas ถูกกำหนด width/height attribute ไว้ 1080×1560 — CSS ด้านบนคุมขนาดที่แสดง */
+  /* canvas ถูกกำหนด width/height attribute ไว้ 1080×1620 — CSS ด้านบนคุมขนาดที่แสดง */
   max-width: 100%;
 }
 
