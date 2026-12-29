@@ -90,7 +90,7 @@ export default function Home({
           <video
             ref={heroVideoRef}
             className="hero-video cartoon-video"
-            src="/videos/homeupdate.mp4"
+            src="/videos/homeupdate_loop.mp4"
             loop
             playsInline
             preload="auto"
@@ -126,7 +126,7 @@ export default function Home({
           <video
             ref={entryVideoRef}
             className="hero-video cartoon-video"
-            src="/videos/home_bg2.mp4"
+            src="/videos/home_bg2_loop.mp4"
             loop
             playsInline
             preload="auto"

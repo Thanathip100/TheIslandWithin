@@ -142,7 +142,7 @@ export default function Auth({ onAuthSuccess }) {
         className="cartoon-video"
         loop
         playsInline
-        src="/videos/home_bg2.mp4"
+        src="/videos/home_bg2_loop.mp4"
         style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0, opacity: 0.5 }}
       />
       <div style={{ position: 'fixed', inset: 0, background: 'linear-gradient(180deg, rgba(195,244,255,0.35), rgba(255,242,189,0.6))', zIndex: 1 }} />
