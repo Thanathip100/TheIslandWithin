@@ -36,13 +36,22 @@ export default function Lobby({ roomCode, players, isHost, handleHostStartGame }
           ลูกเรือในห้องสำรวจ ({players.length}/4 คน):
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '28px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '18px' }}>
           {players.map((p, idx) => (
             <div key={idx} className={`player-row${p.isHost ? ' is-host' : ''}`}>
               <span>{p.name}</span>
               <span style={{ fontSize: '12px', color: 'var(--ink-2)' }}>{p.isHost ? 'หัวหน้าเรือ' : 'พร้อมออกเดินทาง'}</span>
             </div>
           ))}
+        </div>
+
+        {/* เงื่อนไขของเกม: ย้ายมาจากหน้าก่อนไปตอบคำถาม ให้เห็นก่อนเริ่มเล่น */}
+        <div className="lobby-rule" role="note">
+          <span className="lobby-rule-title">เงื่อนไขของเกม</span>
+          <div>
+            หลังกดไปตอบคำถาม คุณมีเวลาเลือกคำตอบเพียง <strong>10 วินาที</strong> ต่อข้อ
+            ถ้าตอบไม่ทันจะต้องกลับไปหน้าแรกเพื่อเริ่มต้นการผจญภัยใหม่
+          </div>
         </div>
 
         {isHost ? (

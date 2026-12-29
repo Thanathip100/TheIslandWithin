@@ -221,10 +221,6 @@ export default function GameRoom({
             <p className="scenario-end-desc">
               จะไปตอบคำถามต่อเลย หรือขอดูเหตุการณ์นี้อีกครั้ง?
             </p>
-            <p className="scenario-end-warning" role="note">
-              หลังกดไปตอบคำถาม คุณมีเวลาเลือกคำตอบเพียง <strong>10 วินาที</strong> ต่อข้อ
-              ถ้าตอบไม่ทันจะต้องกลับไปหน้าแรกเพื่อเริ่มต้นการผจญภัยใหม่
-            </p>
             <div className="scenario-end-actions">
               <button onClick={handleGoToAnswer} className="btn btn-primary">
                 ไปตอบเลย →
