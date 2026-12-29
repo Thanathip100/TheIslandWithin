@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { playWithSound, releaseSoundUnlock } from '../utils/videoSound';
 
 const LETTER_ORDER = ['I', 'E', 'S', 'N', 'T', 'F', 'J', 'P'];
 
@@ -14,16 +15,45 @@ const LETTER_LABELS = {
 };
 
 /**
- * กรอบภาพแนวตั้งสำหรับตัวละครการ์ตูน
- * อนาคตสามารถส่งรูปเข้ามาได้ด้วย <PortraitFrame src="/images/character.png" />
+ * กรอบวิดีโอแนวตั้งสำหรับตัวละครคาปิบาร่า (1080×1920 → แสดงในกรอบ 9:16)
+ * - เล่นวนซ้ำแบบมีเสียงตามค่าปุ่มลำโพงกลาง (playWithSound)
+ * - ถ้าไม่มีวิดีโอจะแสดงภาพร่างพร้อมข้อความ "เร็ว ๆ นี้"
  */
-export function PortraitFrame({ src, alt = 'ตัวละครคาปิบาร่าประจำผลลัพธ์' }) {
+export function PortraitFrame({
+  videoSrc,
+  poster,
+  alt = 'ตัวละครคาปิบาร่าประจำผลลัพธ์'
+}) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!videoSrc || !video) return undefined;
+
+    playWithSound(video);
+    return () => releaseSoundUnlock(video);
+  }, [videoSrc]);
+
   return (
     <div className="portrait-wrap">
       <figure className="portrait-frame">
-        <div className={`portrait-inner${src ? ' is-photo' : ''}`}>
-          {src ? (
-            <img className="portrait-img" src={src} alt={alt} />
+        <div className={`portrait-inner${videoSrc ? ' is-photo' : ''}`}>
+          {videoSrc ? (
+            <video
+              key={videoSrc}
+              ref={videoRef}
+              className="portrait-img portrait-video"
+              src={videoSrc}
+              poster={poster}
+              loop
+              playsInline
+              preload="auto"
+              controls={false}
+              disablePictureInPicture
+              tabIndex={-1}
+              role="img"
+              aria-label={alt}
+            />
           ) : (
             <>
               <svg className="portrait-silhouette" viewBox="0 0 64 64" aria-hidden="true">

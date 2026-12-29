@@ -4,7 +4,7 @@ import {
   SHARE_CARD_FONTS,
   SHARE_CARD_HEIGHT,
   SHARE_CARD_WIDTH,
-  loadShareCardPhoto,
+  loadCharacterFrame,
   renderShareCard
 } from '../utils/shareCard';
 
@@ -70,14 +70,14 @@ export default function ShareCardDialog({ open, onClose, finalType, pairs, playe
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        // รอฟอนต์และรูปภาพให้พร้อมก่อนวาดลง canvas
+        // รอฟอนต์และเฟรมวิดีโอตัวละครให้พร้อมก่อนวาดลง canvas
         if (typeof document !== 'undefined' && document.fonts) {
           await Promise.all(
             SHARE_CARD_FONTS.map((font) => document.fonts.load(font).catch(() => null))
           );
           await document.fonts.ready.catch(() => null);
         }
-        const photo = await loadShareCardPhoto(typeCode);
+        const photo = await loadCharacterFrame(typeCode);
         if (cancelled) return;
 
         renderShareCard(canvas, {

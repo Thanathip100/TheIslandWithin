@@ -33,7 +33,7 @@
       สมัครสมาชิก → หน้าแรกแสดงชื่อ → โปรไฟล์ → ออกจากระบบ ผ่านหมด ไม่มี console error
       (ลบผู้ใช้ทดสอบออกจาก Neon แล้ว เหลือ 0 แถว)
 - [x] ตรวจ HTTP: SPA fallback (`/deep/link/test` → 200 index.html), แคช `/assets/*` 1 ปี,
-      `/videos/*` + `/Photo/*` 7 วัน, security headers ครบ
+      `/videos/*` 7 วัน (รวมวิดีโอตัวละคร), security headers ครบ
 - [x] **อีเมล OTP ใช้งานจริงแล้ว** — ส่งจาก `creatihub9@gmail.com` ผ่าน Google Apps Script
       (`mail: "gas"`), ทดสอบยิง magic link จริงแล้วได้ `delivered: true` และไม่มี `devOtp`
       ใน response, ขอซ้ำภายใน 60 วิได้ `429`
@@ -173,7 +173,7 @@ npm.cmd run deploy:cf
 
 ไฟล์ที่เตรียมไว้ให้แล้ว
 - `client/public/_redirects` → SPA fallback (`/* /index.html 200`)
-- `client/public/_headers` → แคช `/assets/*` 1 ปี, `/videos/*` และ `/Photo/*` 7 วัน + security headers
+- `client/public/_headers` → แคช `/assets/*` 1 ปี, `/videos/*` 7 วัน (รวมวิดีโอตัวละคร) + security headers
 - `client/wrangler.toml` → ระบุ output `dist` สำหรับ `wrangler pages deploy`
 
 ---

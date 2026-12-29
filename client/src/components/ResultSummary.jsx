@@ -35,11 +35,11 @@ export default function ResultSummary({
   const list = Array.isArray(pairs) ? pairs : [];
   const crewList = Array.isArray(crew) ? crew : [];
   const typeInfo = getMbtiTypeInfo(finalType);
-  // รูปตัวละครแยกตาม MBTI type — ไฟล์อยู่ใน public/Photo/<type>.png
-  const typePhotoSrc = finalType
-    ? `/Photo/${String(finalType).trim().toLowerCase()}.png`
-    : undefined;
-  const portraitSrc = characterSrc || typePhotoSrc;
+  const typeCode = finalType ? String(finalType).trim().toUpperCase() : '';
+  // วิดีโอตัวละครแยกตาม MBTI type — ไฟล์อยู่ใน public/videos/characters/<TYPE>.mp4
+  const typeVideoSrc = typeCode ? `/videos/characters/${typeCode}.mp4` : undefined;
+  const typePosterSrc = typeCode ? `/videos/characters/posters/${typeCode}.jpg` : undefined;
+  const portraitVideoSrc = characterSrc || typeVideoSrc;
 
   return (
     <article className="report">
@@ -51,8 +51,9 @@ export default function ResultSummary({
 
       <div className="report-top">
         <PortraitFrame
-          src={portraitSrc}
-          alt={`ตัวละครคาปิบาร่าประจำประเภท ${finalType || ''}`.trim()}
+          videoSrc={portraitVideoSrc}
+          poster={typePosterSrc}
+          alt={`วิดีโอตัวละครคาปิบาร่าประจำประเภท ${typeCode}`.trim()}
         />
 
         <div className="report-identity">

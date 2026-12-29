@@ -38,6 +38,6 @@ VITE_API_URL=https://your-backend-url
 - `src/data/resultVideos.js` — จับคู่คำตอบกับวิดีโอผลลัพธ์
 - `src/utils/videoSound.js` — ระบบเสียงกลาง (ปิด/เปิดเสียง, ความดัง, ปลดล็อกเสียงอัตโนมัติ)
 - `src/utils/mbtiCalculator.js` — คำนวณ MBTI จากคำตอบ
-- `public/videos/`, `public/Photo/` — วิดีโอและภาพประกอบของเกม
+- `public/videos/` (รวม `videos/characters/` วิดีโอตัวละครคาปิบาร่า 16 แบบ + poster) — วิดีโอและภาพประกอบของเกม
 
 ภาพรวมโปรเจกต์และวิธีรันทั้งระบบดูที่ [`../README.md`](../README.md)

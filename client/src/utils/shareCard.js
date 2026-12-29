@@ -9,7 +9,7 @@
 import { getMbtiTypeInfo } from '../data/mbtiTypes';
 
 export const SHARE_CARD_WIDTH = 1080;
-export const SHARE_CARD_HEIGHT = 1560;
+export const SHARE_CARD_HEIGHT = 1620;
 
 // ฟอนต์ที่ต้องโหลดก่อนวาดลง canvas (ตรงกับที่เว็บใช้)
 export const SHARE_CARD_FONTS = [
@@ -304,22 +304,90 @@ function drawLines(ctx, lines, x, firstBaseline, lineHeight, options) {
 /* ------------------------------------------------------------
  * Helper: รูปภาพ
  * ------------------------------------------------------------ */
-export function loadShareCardPhoto(type) {
+/**
+ * โหลดเฟรมภาพจากวิดีโอตัวละคร (/videos/characters/<TYPE>.mp4) ไปวาดลงการ์ดแชร์
+ * - ใช้วิดีโอซ่อนในหน้าเว็บ เลื่อนไปเฟรมที่ตัวละครยืนเต็มตัวสวย ๆ แล้วคัดลอกลง canvas
+ * - คืนค่าเป็น <canvas> (ใช้กับ drawImageCover ได้เหมือนรูปภาพ) หรือ null ถ้าโหลดไม่ได้
+ */
+export function loadCharacterFrame(type, seekSeconds = 1.8) {
   return new Promise((resolve) => {
-    if (!type) {
+    if (typeof document === 'undefined' || !type) {
       resolve(null);
       return;
     }
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
-    img.src = `/Photo/${String(type).trim().toLowerCase()}.png`;
+
+    const code = String(type).trim().toUpperCase();
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.setAttribute('aria-hidden', 'true');
+    video.style.cssText =
+      'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+
+    let settled = false;
+    let timeoutId = 0;
+
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeoutId);
+      video.removeAttribute('src');
+      try {
+        video.load();
+      } catch {
+        // ปล่อยผ่าน
+      }
+      video.remove();
+      resolve(result);
+    };
+
+    const capture = () => {
+      try {
+        const width = video.videoWidth;
+        const height = video.videoHeight;
+        if (!width || !height) {
+          finish(null);
+          return;
+        }
+        const frame = document.createElement('canvas');
+        frame.width = width;
+        frame.height = height;
+        const ctx = frame.getContext('2d');
+        ctx.drawImage(video, 0, 0, width, height);
+        finish(frame);
+      } catch {
+        finish(null);
+      }
+    };
+
+    video.addEventListener(
+      'loadeddata',
+      () => {
+        const duration = Number.isFinite(video.duration) ? video.duration : 0;
+        const target = Math.min(
+          Math.max(0.1, seekSeconds),
+          Math.max(0.1, duration - 0.25)
+        );
+        video.addEventListener('seeked', capture, { once: true });
+        try {
+          video.currentTime = target;
+        } catch {
+          capture();
+        }
+      },
+      { once: true }
+    );
+    video.addEventListener('error', () => finish(null), { once: true });
+    timeoutId = setTimeout(() => finish(null), 10000);
+
+    document.body.appendChild(video);
+    video.src = `/videos/characters/${code}.mp4`;
   });
 }
 
-/** วาดรูปให้เต็มกรอบแบบ object-fit: cover (ครอปกลางภาพ) */
-function drawImageCover(ctx, img, x, y, w, h) {
+/** วาดรูป/เฟรมวิดีโอให้เต็มกรอบแบบ object-fit: cover (ครอปกลางภาพ) */
+function drawImageCover(ctx, img, x, y, w, h, focusY = 0.5) {
   const iw = img.naturalWidth || img.width;
   const ih = img.naturalHeight || img.height;
   if (!iw || !ih) return;
@@ -336,7 +404,8 @@ function drawImageCover(ctx, img, x, y, w, h) {
     sx = (iw - sw) / 2;
   } else {
     sh = iw / targetRatio;
-    sy = (ih - sh) / 2;
+    // วิดีโอตัวละครเป็นแนวตั้ง 9:16 — เน้นส่วนล่างเล็กน้อยให้เห็นตัวละครเต็มตัว
+    sy = (ih - sh) * focusY;
   }
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
@@ -474,9 +543,9 @@ export function renderShareCard(canvas, { finalType, pairs, playerName, photo })
   /* ---------- แถวบน: รูปตัวละคร + ข้อมูลประเภท ---------- */
   const rowTop = 292;
 
-  // การ์ดภาพโพลารอยด์ (เอียงเล็กน้อยเหมือนแปะในสมุด)
+  // การ์ดภาพโพลารอยด์ (เอียงเล็กน้อยเหมือนแปะในสมุด) — กรอบภาพ 4:5 สำหรับเฟรมวิดีโอตัวละคร
   const pW = 304;
-  const pH = 342;
+  const pH = 417;
   const pX = 62;
   const pY = rowTop;
   ctx.save();
@@ -491,7 +560,7 @@ export function renderShareCard(canvas, { finalType, pairs, playerName, photo })
   const ix = pX + photoPad;
   const iy = pY + photoPad;
   const iw = pW - photoPad * 2;
-  const ih = 270;
+  const ih = 345;
 
   // กรอบภาพ
   ctx.save();
@@ -500,7 +569,7 @@ export function renderShareCard(canvas, { finalType, pairs, playerName, photo })
   ctx.fillStyle = '#ece2f7';
   ctx.fillRect(ix, iy, iw, ih);
   if (photo) {
-    drawImageCover(ctx, photo, ix, iy, iw, ih);
+    drawImageCover(ctx, photo, ix, iy, iw, ih, 0.78);
   } else {
     drawText(ctx, '?', ix + iw / 2, iy + ih / 2 + 40, {
       size: 120,
