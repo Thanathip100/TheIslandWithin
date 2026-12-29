@@ -137,7 +137,7 @@ export default function GameRoom({
     setIsVideoEnded(true);
   };
 
-  // กด "ดูใหม่" / "ดูเหตุการณ์นี้อีกครั้ง" -> ดูวิดีโอเหตุการณ์เดิมตั้งแต่ต้น
+  // กด "ดูใหม่" -> ดูวิดีโอเหตุการณ์เดิมตั้งแต่ต้น
   // (App.jsx จะสั่งเล่นพร้อมเสียงและรีเซ็ตเวลาเมื่อสถานะเปลี่ยน)
   const handleReplayVideo = () => {
     setIsVideoEnded(false);
@@ -294,11 +294,6 @@ export default function GameRoom({
                     );
                   })}
                 </div>
-
-                {/* ปุ่มดูวิดีโอเหตุการณ์ซ้ำ */}
-                <button onClick={handleReplayVideo} className="link-btn">
-                  ดูเหตุการณ์นี้อีกครั้ง
-                </button>
               </>
             )}
 
